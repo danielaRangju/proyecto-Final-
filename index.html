@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.C.A.M.B - Sistema de Inventario</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main id="loginView" class="view-container active">
+        <section class="login-box">
+            <div class="logo-placeholder">
+                <img src="LOGO.png" alt="Logo S.C.A.M.B">
+            </div>
+            <h1 class="brand-title">S.C.A.M.B</h1>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="text" id="usernameInput" placeholder="Usuario" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="passwordInput" placeholder="Contraseña" required>
+                </div>
+                
+                <button type="submit" class="btn-primary">INICIAR SESIÓN</button>
+                
+                <button type="button" onclick="window.location.href='redes.html'" class="btn-secondary" style="margin-top: 15px; width: 100%;">Aprende a mejorar tu contraseña</button>
+                
+                <p id="loginError" class="error-msg">Usuario o contraseña incorrectos.</p>
+            </form>
+        </section>
+    </main>
+
+    <nav id="mainNav" class="hidden">
+        <button onclick="switchView('inventoryView')" class="nav-btn active">Inventario</button>
+        <button onclick="switchView('checkoutView')" class="nav-btn">Salida</button>
+        <button onclick="switchView('transactionView')" class="nav-btn">Movimientos</button>
+        <button onclick="logout()" class="nav-btn logout">Salir</button>
+    </nav>
+
+    <main id="inventoryView" class="view-container">
+        <div class="content-wrapper">
+            <header>
+                <h2 class="section-title" style="margin-bottom: 15px; color: var(--primary-blue);">Gestión de Productos</h2>
+            </header>
+            
+            <section class="add-form card">
+                <input type="text" id="newProdBarcode" placeholder="Código de Barras" onkeydown="buscarPorCodigo(event)">
+                <input type="text" id="newProdName" placeholder="Nombre del Producto">
+                <input type="text" id="newProdCat" placeholder="Categoría">
+                <input type="number" id="newProdQty" placeholder="Stock Actual">
+                <input type="number" id="newProdMin" placeholder="Stock Mínimo">
+                <input type="number" id="newProdMax" placeholder="Stock Máximo">
+
+                <div style="display: flex; gap: 10px; width: 100%; margin-top: 5px;">
+                    <button id="mainSubmitBtn" onclick="saveProduct()" class="btn-secondary" style="flex: 1;">Agregar Producto Manualmente</button>
+                    <button id="cancelEditBtn" onclick="cancelEdit()" class="btn-primary" style="display: none; flex: 1; background-color: #dc3545; border-color: #dc3545;">Cancelar</button>
+                </div>
+            </section>
+
+            <section id="productList">
+                </section>
+        </div>
+    </main>
+
+    <main id="checkoutView" class="view-container">
+        <div class="content-wrapper">
+            <header>
+                <h2 class="section-title" style="margin-bottom: 15px; color: var(--primary-blue);">Salida de Material</h2>
+            </header>
+
+            <section class="card">
+                <h3 style="color: var(--primary-blue); margin-bottom: 10px;">1. Escanear Gafete de Empleado</h3>
+                <div class="input-group">
+                    <input type="text" id="empScannedId" placeholder="Pasa la tarjeta RFID..." onkeydown="handleEmployeeScan(event)" style="width: 100%; border: 2px solid var(--primary-blue); font-weight: bold; text-align: center;">
+                </div>
+                
+                <div id="employeeInfoDisplay" style="display:none; margin-top:15px; padding:15px; background:var(--bg-color); border-radius:8px; border-left: 4px solid var(--primary-blue);">
+                    <p><strong>Empleado:</strong> <span id="dispEmpName"></span></p>
+                    <p><strong>Puesto:</strong> <span id="dispEmpRole"></span></p>
+                </div>
+            </section>
+
+            <section class="card" id="materialCheckoutSection" style="display:none; margin-top: 15px;">
+                <h3 style="color: #c92a2a; margin-bottom: 10px;">2. Escanear Material</h3>
+                <div class="input-group">
+                    <input type="text" id="matScannedBarcode" placeholder="Dispara al código de barras..." onkeydown="handleMaterialScan(event)" style="width: 100%; border: 2px solid #c92a2a; font-weight: bold; text-align: center;">
+                </div>
+
+                <div id="materialInfoDisplay" style="display:none; margin-top:15px; padding:15px; background:var(--bg-color); border-radius:8px; border-left: 4px solid #0ca678;">
+                    <p><strong>Material:</strong> <span id="dispMatName"></span></p>
+                    <p><strong>Código de Barras:</strong> <span id="dispMatBarcode"></span></p>
+                    <p><strong>Categoría:</strong> <span id="dispMatCat"></span></p>
+                </div>
+
+                <p id="checkoutSuccessMsg" style="display: none; color: #0ca678; font-weight: bold; text-align: center; margin-top: 15px; font-size: 18px;"></p>
+                <p id="checkoutErrorMsg" style="display: none; color: #c92a2a; font-weight: bold; text-align: center; margin-top: 15px; font-size: 18px;"></p>
+
+                <button id="resetCheckoutBtn" onclick="resetCheckout()" class="btn-primary" style="display: none; background-color: #228be6; border-color: #228be6; margin-top: 15px; width: 100%;">🔄 Listo / Siguiente Escaneo</button>
+            </section>
+        </div>
+    </main>
+
+    <main id="transactionView" class="view-container">
+        <div class="content-wrapper">
+            <header>
+                <h2 class="section-title" style="margin-bottom: 15px; color: var(--primary-blue);">Historial de Materiales</h2>
+            </header>
+            
+            <section id="transactionList">
+                </section>
+        </div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

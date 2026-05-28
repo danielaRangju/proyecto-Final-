@@ -1,0 +1,286 @@
+:root {
+    --primary-blue: #002b53;
+    --bg-color: #f7f8fa;
+    --card-bg: #ffffff;
+    --text-main: #222222;
+    --text-muted: #777777;
+    --border-color: #e0e0e0;
+    --badge-salida-bg: #ffebeb;
+    --badge-salida-txt: #c92a2a;
+    --badge-entrada-bg: #e6fcf5;
+    --badge-entrada-txt: #0ca678;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+}
+
+/* Control de Vistas */
+.view-container {
+    display: none;
+    min-height: 100vh;
+}
+
+.view-container.active {
+    display: block;
+}
+
+#loginView.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN */
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* FIX DEL LOGO PARA QUE SEA PROPORCIONAL */
+.logo-placeholder img {
+    width: 100%;
+    max-width: 130px; 
+    height: auto !important; 
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.brand-title {
+    color: var(--primary-blue);
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    outline: none;
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #001f3d;
+}
+
+.error-msg {
+    color: red;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+    font-weight: bold;
+}
+
+/* NAVEGACIÓN */
+#mainNav {
+    background-color: var(--card-bg);
+    padding: 15px 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 5px 10px;
+    font-size: 15px;
+    transition: all 0.2s;
+}
+
+.nav-btn.active {
+    color: var(--primary-blue);
+    font-weight: bold;
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+.nav-btn.logout {
+    color: #c92a2a;
+    margin-left: auto;
+    font-weight: bold;
+}
+
+/* FORMULARIO Y TARJETAS */
+.content-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+}
+
+.add-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.add-form input {
+    flex: 1 1 calc(50% - 10px);
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    outline: none;
+}
+
+.add-form input:focus {
+    border-color: var(--primary-blue);
+}
+
+.btn-secondary {
+    flex: 1 1 100%;
+    background-color: #f0f0f0;
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #e2e2e2;
+}
+
+/* PRODUCTOS */
+.product-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s, border-left 0.2s;
+    border-left: 0px solid transparent;
+}
+
+/* Indicador visual de Stock Bajo */
+.product-card.stock-critico {
+    background-color: #fff5f5;
+    border-left: 5px solid #c92a2a;
+}
+
+.prod-info h3 {
+    margin: 4px 0;
+    font-size: 18px;
+    color: var(--text-main);
+}
+
+.prod-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.barcode-badge {
+    display: inline-block;
+    background-color: #e6e9f0;
+    color: var(--primary-blue);
+    font-family: monospace;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+}
+
+.prod-stock .qty {
+    display: block;
+    color: var(--primary-blue);
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.prod-stock .unit-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+    text-align: center;
+}
+
+/* HISTORIAL / MOVIMIENTOS */
+.transaction-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.material-name {
+    font-size: 16px;
+    color: var(--text-main);
+}
+
+.transaction-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.datetime {
+    font-family: monospace;
+    background: #f1f3f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* BADGES */
+.badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.badge-salida { background: var(--badge-salida-bg); color: var(--badge-salida-txt); }
+.badge-entrada { background: var(--badge-entrada-bg); color: var(--badge-entrada-txt); }

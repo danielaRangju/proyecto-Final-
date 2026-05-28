@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bajo Cero - Taller de Contraseñas</title>
+    <style>
+        :root {
+            --azul-oscuro: #003366; 
+            --fondo-gris: #F5F7FA;
+            --blanco: #FFFFFF;
+            --texto-principal: #333333;
+            --texto-secundario: #666666;
+            --borde: #E0E0E0;
+            --rojo-alerta-bg: #FFE5E5;
+            --rojo-alerta-txt: #D32F2F;
+            --verde-ok-bg: #E5F5E5;
+            --verde-ok-txt: #2E7D32;
+            --naranja-aviso: #F39C12; 
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--fondo-gris);
+            color: var(--texto-principal);
+            margin: 0;
+            padding: 0;
+        }
+
+        .contenedor {
+            max-width: 600px;
+            margin: 50px auto;
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: var(--azul-oscuro);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .descripcion {
+            color: var(--texto-secundario);
+            font-size: 0.95rem;
+            text-align: center;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .campo-entrada {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            border: 2px solid var(--borde);
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .campo-entrada:focus {
+            border-color: var(--azul-oscuro);
+        }
+
+        .resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            display: none;
+            animation: fadin 0.3s ease;
+        }
+
+        @keyframes fadin {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .estado-debil {
+            background-color: var(--rojo-alerta-bg);
+            color: var(--rojo-alerta-txt);
+            border-left: 5px solid var(--rojo-alerta-txt);
+        }
+
+        .estado-medio {
+            background-color: #FFF3CD;
+            color: #856404;
+            border-left: 5px solid var(--naranja-aviso);
+        }
+
+        .estado-fuerte {
+            background-color: var(--verde-ok-bg);
+            color: var(--verde-ok-txt);
+            border-left: 5px solid var(--verde-ok-txt);
+        }
+
+        .tiempo-descifrado {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 8px;
+            color: #555;
+        }
+
+        .btn-regresar {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--azul-oscuro);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 25px;
+            box-sizing: border-box;
+        }
+
+        .btn-regresar:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Bajo Cero</h1>
+        <p class="descripcion">Taller interactivo de ciberseguridad. Evalúa la complejidad y solidez de tus credenciales institucionales contra ataques de fuerza bruta.</p>
+        
+        <input type="password" id="txtPassword" class="campo-entrada" placeholder="Escribe una contraseña para probar..." oninput="analizarClave()">
+
+        <div id="cajaResultado" class="resultado"></div>
+
+        <a href="index.html" class="btn-regresar">Regresar al Sistema S.C.A.M.B</a>
+    </div>
+
+    <script>
+        function analizarClave() {
+            const clave = document.getElementById('txtPassword').value;
+            const cajaResultado = document.getElementById('cajaResultado');
+
+            if (clave.length === 0) {
+                cajaResultado.style.display = 'none';
+                return;
+            }
+
+            cajaResultado.style.display = 'block';
+
+            let fuerza = 0;
+            if (/[A-Z]/.test(clave)) fuerza++;
+            if (/[a-z]/.test(clave)) fuerza++;
+            if (/[0-9]/.test(clave)) fuerza++;
+            if (/[^A-Za-z0-9]/.test(clave)) fuerza++;
+
+            const textoTiempo = calcularTiempo(clave);
+            const capaTiempo = `<div class="tiempo-descifrado">Un pirata informático tardaría:<br><strong>${textoTiempo}</strong> en adivinarla.</div>`;
+
+            if (clave.length < 5) {
+                cajaResultado.className = 'resultado estado-debil';
+                cajaResultado.innerHTML = `<strong>⚠️ MUY CORTA Y DÉBIL</strong> <br><span style="font-size:0.9rem; font-weight:normal;">Alguien podría adivinarla fácilmente.</span> ${capaTiempo}`;
+            } 
+            else if (fuerza <= 1) {
+                cajaResultado.className = 'resultado estado-debil';
+                cajaResultado.innerHTML = `<strong>⚠️ DÉBIL</strong> <br><span style="font-size:0.9rem; font-weight:normal;">Intente agregar números, mayúsculas o hacerla más larga.</span> ${capaTiempo}`;
+            } 
+            else if (fuerza === 2) {
+                cajaResultado.className = 'resultado estado-medio';
+                cajaResultado.innerHTML = `<strong>⚡ REGULAR</strong> <br><span style="font-size:0.9rem; font-weight:normal;">Va por buen camino. Agregue un símbolo especial para mejorarla.</span> ${capaTiempo}`;
+            } 
+            else {
+                cajaResultado.className = 'resultado estado-fuerte';
+                cajaResultado.innerHTML = `<strong>✅ ¡MUY FUERTE Y SEGURA!</strong> <br><span style="font-size:0.9rem; font-weight:normal;">Excelente nivel de seguridad para protección de credenciales en el almacén.</span> ${capaTiempo}`;
+            }
+        }
+
+        function calcularTiempo(clave) {
+            const longitud = clave.length;
+            if (longitud === 0) return "0 segundos";
+
+            let combinaciones = 0;
+            if (/[a-z]/.test(clave)) combinaciones += 26;
+            if (/[A-Z]/.test(clave)) combinaciones += 26;
+            if (/[0-9]/.test(clave)) combinaciones += 10;
+            if (/[^A-Za-z0-9]/.test(clave)) combinaciones += 32;
+
+            if (combinaciones === 0) combinaciones = 26;
+
+            const totalPosibilidades = Math.pow(combinaciones, longitud);
+            const revisionesPorSegundo = 1e10; // 10 mil millones de intentos/seg
+            const segundos = totalPosibilidades / revisionesPorSegundo;
+
+            if (segundos < 1) return "Inmediatamente";
+            if (segundos < 60) return "Unos cuantos segundos";
+            
+            const minutos = segundos / 60;
+            if (minutos < 60) return `${Math.floor(minutos)} minuto(s)`;
+            
+            const horas = minutos / 60;
+            if (horas < 24) return `${Math.floor(horas)} hora(s)`;
+            
+            const dias = horas / 24;
+            if (dias < 365) return `${Math.floor(dias)} día(s)`;
+            
+            const anos = dias / 365;
+            if (anos < 1e6) return `${Math.floor(anos)} año(s)`;
+            if (anos < 1e9) return `${Math.floor(anos / 1e3)} mil años`;
+            return "Millones de años";
+        }
+    </script>
+</body>
+</html>
